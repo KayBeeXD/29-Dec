@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1412">
+  <title>Happy Birthday Saptaparna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="is-locked">
+  <!-- Subtle fixed paper-grain texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Hidden background audio -->
+  <audio id="bg-music" src="Assest/bg-music.mp3" loop preload="auto"></audio>
+
+  <!-- Minimalist floating audio toggle -->
+  <button type="button" id="audio-toggle" class="audio-toggle is-hidden" aria-label="Toggle background music"
+    aria-pressed="false">
+    <span class="sound-bars" aria-hidden="true">
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+    </span>
+    <span class="audio-label" id="audio-label">SOUND: OFF</span>
+  </button>
+
+  <!-- =================================================================
+       SECTION 0: THE CURTAIN REVEAL (ENTRY SCREEN)
+       ================================================================= -->
+  <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="Opening cover">
+    <div class="curtain-panel curtain-panel--top" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-panel--bottom" aria-hidden="true"></div>
+
+    <div class="curtain-frame">
+      <span class="curtain-corner curtain-corner--tl" aria-hidden="true"></span>
+      <span class="curtain-corner curtain-corner--tr" aria-hidden="true"></span>
+      <span class="curtain-corner curtain-corner--bl" aria-hidden="true"></span>
+      <span class="curtain-corner curtain-corner--br" aria-hidden="true"></span>
+
+      <div class="curtain-inner">
+        <p class="curtain-edition curtain-edition--featured">Happy Birthday, Pyacha! &lt;3</p>
+
+        <!-- Minimal fine-line SVG: single yellow rose paired with a swaying rose-gold jhumka -->
+        <div class="curtain-emblem" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Delicate horizontal hairlines -->
+            <line x1="20" y1="162" x2="72" y2="162" stroke="#B87D6D" stroke-opacity="0.35" stroke-width="0.75" />
+            <line x1="148" y1="162" x2="200" y2="162" stroke="#B87D6D" stroke-opacity="0.35" stroke-width="0.75" />
+
+            <!-- Single Yellow Rose (Left/Center) -->
+            <g class="emblem-rose" transform="translate(86, 98)">
+              <!-- Stem -->
+              <path d="M2 14 C-1 42, 4 68, -2 88" stroke="#B87D6D" stroke-width="1.1" stroke-linecap="round" />
+              <!-- Right leaf -->
+              <path d="M1 46 C14 40, 26 43, 30 34 C20 32, 9 37, 1 46 Z" stroke="#B87D6D" stroke-width="0.95"
+                fill="#B87D6D" fill-opacity="0.06" />
+              <path d="M2 45 C12 41, 21 39, 27 36" stroke="#B87D6D" stroke-width="0.6" stroke-opacity="0.7" />
+              <!-- Left leaf -->
+              <path d="M0 60 C-14 55, -24 58, -30 49 C-19 47, -8 52, 0 60 Z" stroke="#B87D6D" stroke-width="0.95"
+                fill="#B87D6D" fill-opacity="0.06" />
+              <path d="M-1 59 C-11 55, -19 54, -26 51" stroke="#B87D6D" stroke-width="0.6" stroke-opacity="0.7" />
+              <!-- Calyx / Sepals -->
+              <path d="M-4 13 C-8 19, -15 21, -20 19" stroke="#B87D6D" stroke-width="0.9" stroke-linecap="round" />
+              <path d="M6 13 C10 19, 17 21, 22 19" stroke="#B87D6D" stroke-width="0.9" stroke-linecap="round" />
+              <path d="M-6 11 C-2 17, 6 17, 8 11" stroke="#B87D6D" stroke-width="0.95" />
+              <!-- Rose Bloom: subtle layered yellow-rose petals -->
+              <path
+                d="M0 -30 C-18 -31, -30 -16, -24 0 C-19 11, -7 14, 2 14 C14 14, 25 8, 28 -4 C31 -19, 18 -31, 0 -30 Z"
+                fill="#E3BE5B" fill-opacity="0.1" stroke="#E3BE5B" stroke-width="1.15" />
+              <path d="M-17 -10 C-16 -23, -3 -26, 7 -22 C17 -18, 21 -6, 15 4 C10 11, -1 12, -9 7" stroke="#E3BE5B"
+                stroke-width="1.05" stroke-linecap="round" />
+              <path d="M-10 -6 C-12 -14, -4 -20, 4 -17 C11 -14, 13 -5, 7 1 C2 6, -5 5, -8 0" stroke="#E3BE5B"
+                stroke-width="0.95" stroke-linecap="round" />
+              <path d="M-4 -8 C-1 -12, 5 -10, 4 -5 C3 -1, -2 -1, -3 -5" stroke="#E3BE5B" stroke-width="0.95"
+                stroke-linecap="round" />
+              <!-- Outer delicate petal curve -->
+              <path d="M-24 -2 C-28 -10, -24 -22, -14 -26" stroke="#E3BE5B" stroke-width="0.8" stroke-opacity="0.65"
+                stroke-linecap="round" />
+              <path d="M22 -14 C28 -8, 27 4, 19 10" stroke="#E3BE5B" stroke-width="0.8" stroke-opacity="0.65"
+                stroke-linecap="round" />
+            </g>
+
+            <!-- Swaying Rose-Gold Jhumka (Right) -->
+            <g class="jhumka-pivot">
+              <g class="emblem-jhumka">
+                <!-- Stud / Ear pin -->
+                <circle cx="152" cy="54" r="6" stroke="#B87D6D" stroke-width="1.1" fill="#B87D6D" fill-opacity="0.12" />
+                <circle cx="152" cy="54" r="2" fill="#E3BE5B" fill-opacity="0.85" />
+                <!-- Delicate chain link -->
+                <line x1="152" y1="60" x2="152" y2="70" stroke="#B87D6D" stroke-width="0.95" />
+                <circle cx="152" cy="72" r="2.2" stroke="#B87D6D" stroke-width="0.9" />
+                <!-- Bell dome -->
+                <path d="M133 103 C133 84, 141 74, 152 74 C163 74, 171 84, 171 103 Z" stroke="#B87D6D"
+                  stroke-width="1.15" fill="#B87D6D" fill-opacity="0.08" />
+                <!-- Decorative dome bands -->
+                <path d="M136.5 92 Q152 96 167.5 92" stroke="#B87D6D" stroke-width="0.75" stroke-opacity="0.8" />
+                <path d="M140.5 83 Q152 86 163.5 83" stroke="#E3BE5B" stroke-width="0.7" stroke-opacity="0.7" />
+                <!-- Scalloped bell rim -->
+                <path d="M131 103 L173 103" stroke="#B87D6D" stroke-width="1.15" stroke-linecap="round" />
+                <!-- Tiny filigree dots along dome -->
+                <circle cx="143" cy="98" r="1" fill="#B87D6D" />
+                <circle cx="152" cy="99" r="1" fill="#B87D6D" />
+                <circle cx="161" cy="98" r="1" fill="#B87D6D" />
+                <!-- Hanging ghungroo drops -->
+                <line x1="135" y1="103" x2="135" y2="111" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="135" cy="112.5" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#E3BE5B"
+                  fill-opacity="0.35" />
+                <line x1="141" y1="103" x2="141" y2="114" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="141" cy="115.5" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#B87D6D"
+                  fill-opacity="0.4" />
+                <line x1="146.5" y1="103" x2="146.5" y2="116.5" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="146.5" cy="118" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#E3BE5B"
+                  fill-opacity="0.35" />
+                <line x1="152" y1="103" x2="152" y2="118" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="152" cy="119.5" r="1.7" stroke="#B87D6D" stroke-width="0.8" fill="#E3BE5B"
+                  fill-opacity="0.55" />
+                <line x1="157.5" y1="103" x2="157.5" y2="116.5" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="157.5" cy="118" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#E3BE5B"
+                  fill-opacity="0.35" />
+                <line x1="163" y1="103" x2="163" y2="114" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="163" cy="115.5" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#B87D6D"
+                  fill-opacity="0.4" />
+                <line x1="169" y1="103" x2="169" y2="111" stroke="#B87D6D" stroke-width="0.7" />
+                <circle cx="169" cy="112.5" r="1.5" stroke="#B87D6D" stroke-width="0.8" fill="#E3BE5B"
+                  fill-opacity="0.35" />
+              </g>
+            </g>
+
+            <!-- Small subtle caption dots inside illustration -->
+            <circle cx="110" cy="162" r="1.5" fill="#E3BE5B" fill-opacity="0.65" />
+          </svg>
+        </div>
+
+        <button type="button" id="open-curtain-btn" class="curtain-cta">
+          <span>TAP TO OPEN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MAIN EDITORIAL PAGE
+       ================================================================= -->
+  <main id="page" class="page">
+
+    <!-- HERO COVER -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title hero-title--birthday hero-stagger">
+            <span class="hero-bday-line">Happy Birthday</span>
+            <em class="hero-name-line">Saptaparna</em>
+          </h1>
+          <span class="hero-divider hero-stagger" aria-hidden="true"></span>
+          <blockquote class="hero-caption hero-stagger">
+            "I have seen a lot of pretty things, and then you smile and ruin the curve for everyone else."
+          </blockquote>
+          <div class="hero-scroll-hint hero-stagger">
+            <a href="#paradoxes" class="editorial-link">
+              <span>Scroll to read</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2V12M7 12L3 8M7 12L11 8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-plate hero-stagger">
+          <div class="plate-frame hero-frame">
+            <span class="plate-tick plate-tick--tl" aria-hidden="true"></span>
+            <span class="plate-tick plate-tick--br" aria-hidden="true"></span>
+            <div class="plate-image-wrap hero-image-wrap">
+              <img src="Assest/hero-smile.jpg" alt="Portrait of her smiling warmly" class="hero-img"
+                data-fallback-label="HERO-SMILE.JPG">
+            </div>
+          </div>
+          <figcaption class="plate-caption">
+            <span>FIG. 00</span>
+            <span>THE CURVE-RUINING SMILE</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SECTION 1: THE PARADOXES (WARNING LABEL FLIP CARDS)
+         =============================================================== -->
+    <section id="paradoxes" class="section paradoxes" aria-labelledby="paradoxes-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-index">SECTION 01 / OBSERVATIONS</p>
+          <h2 id="paradoxes-heading" class="section-title">The Paradoxes</h2>
+          <p class="section-lead">
+            A field guide to someone who is my favorite person to study. Tap any label to inspect the evidence.
+          </p>
+        </div>
+
+        <div class="paradox-grid">
+          <!-- CARD 1: Yellow Roses -->
+          <article class="flip-card reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: Yellow Roses">
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 01</span>
+                  <span class="label-badge label-badge--mustard">BOTANICAL PREFERENCE: RARE</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">Yellow Roses</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>DEFAULT CHOICE</span>
+                      <span>RED (SKIPPED)</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>ACTUAL PICK</span>
+                      <span>YELLOW</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>PRESENCE</span>
+                      <span>IMPOSSIBLE TO IGNORE</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--portrait-soft">
+                  <img src="Assest/Yellow-rose.jpg" alt="Two sunlit yellow roses with morning dew"
+                    class="card-photo card-photo--rose" loading="lazy" decoding="async" data-fallback-label="YELLOW-ROSE.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 01 / BOTANICAL PREFERENCE: RARE</span>
+                  <p class="card-quote">"Everyone goes for red roses, yet you pick yellow. Warm, bright, and impossible to ignore. Honestly, it tracks."</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: 99% Dark Chocolate -->
+          <article class="flip-card reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: 99% Dark Chocolate">
+              <!-- Front: Vintage Warning Label -->
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 02</span>
+                  <span class="label-badge">BITTERNESS LEVEL: EXTREME</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">99% Dark Chocolate</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>COCOA CONTENT</span>
+                      <span>99.0%</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>SUGAR TOLERANCE</span>
+                      <span>MINIMAL</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>OWNER EFFECT</span>
+                      <span>DISPROPORTIONATELY SWEET</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <!-- Back: Photo + Quote -->
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--square">
+                  <img src="Assest/card-chocolate.jpg" alt="99% dark chocolate bar" class="card-photo"
+                    loading="lazy" decoding="async" data-fallback-label="CARD-CHOCOLATE.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 02 / 99% DARK CHOCOLATE</span>
+                  <p class="card-quote">"You like your chocolate 99% dark, probably because you already bring all the
+                    sweetness."</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="flip-card flip-card--offset reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: Green raw chillis for you!">
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 03</span>
+                  <span class="label-badge label-badge--mustard">HEAT WARNING</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">Green raw chillis for you!</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>PREPARATION</span>
+                      <span>UNCOOKED / DIRECT</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>SPICE LEVEL</span>
+                      <span>UNIMAGINABLE</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>FEAR RESPONSE</span>
+                      <span>NOT DETECTED</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--portrait-soft">
+                  <img src="Assest/card-spicy.jpg" alt="Fresh raw green chillies" class="card-photo card-photo--top"
+                    loading="lazy" decoding="async" data-fallback-label="CARD-SPICY.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 03 / HEAT WARNING</span>
+                  <p class="card-quote">"5-6 at a time huh?!...Honestly, your taste buds fear nothing."</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4 -->
+          <article class="flip-card reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: Extra sorshe...">
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 04</span>
+                  <span class="label-badge label-badge--rose">ALLERGY REBELLION</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">Extra sorshe...</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>SHRIMP STATUS</span>
+                      <span>ALLERGIC (STILL EATS)</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>LACTOSE STATUS</span>
+                      <span>INTOLERANT</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>MEDICAL ADVICE</span>
+                      <span>POLITELY IGNORED</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--portrait-soft">
+                  <img src="Assest/card-shrimp.jpg" alt="Spiced shrimp dish served on a banana leaf"
+                    class="card-photo card-photo--center-low" loading="lazy" decoding="async" data-fallback-label="CARD-SHRIMP.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 04 / ALLERGY REBELLION</span>
+                  <p class="card-quote">"Khaba?...khao khao...this time I'll take care of your allergy...hehe &lt;3"</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5 -->
+          <article class="flip-card flip-card--offset reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: Tadka-Roti">
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 05</span>
+                  <span class="label-badge">COMFORT PROTOCOL</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">Tadka-Roti</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>DRESS CODE</span>
+                      <span>OPTIONAL</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>FIVE-STAR RATING</span>
+                      <span>OUTRANKED</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>ESSENTIAL INGREDIENT</span>
+                      <span>YOU ACROSS THE TABLE</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--square">
+                  <img src="Assest/card-tadka.jpg" alt="Plate of tadka dal and warm roti with green chilli"
+                    class="card-photo" loading="lazy" decoding="async" data-fallback-label="CARD-TADKA.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 05 / COMFORT PROTOCOL</span>
+                  <p class="card-quote">"Kobe jabe khete? Onekdin toh holo...:("</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: The Lorry Dream -->
+          <article class="flip-card reveal" data-flip-card>
+            <div class="flip-card-inner" role="button" tabindex="0" aria-expanded="false"
+              aria-label="Flip card: The Lorry Dream">
+              <div class="flip-face flip-front">
+                <div class="label-head">
+                  <span class="label-item">ITEM 06</span>
+                  <span class="label-badge label-badge--mustard">HEAVY VEHICLE LICENSE PENDING</span>
+                </div>
+                <div class="label-body">
+                  <h3 class="label-title">The Lorry Dream</h3>
+                  <div class="label-specs">
+                    <div class="spec-row">
+                      <span>SPORTS CAR INTEREST</span>
+                      <span>ZERO</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>VEHICLE CLASS</span>
+                      <span>HEAVY COMMERCIAL</span>
+                    </div>
+                    <div class="spec-row">
+                      <span>PASSENGER SEAT</span>
+                      <span>PERMANENTLY RESERVED</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="label-foot">
+                  <span class="flip-prompt">Tap to flip</span>
+                  <svg class="flip-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8A5.5 5.5 0 0 1 12.2 4.5M13.5 8a5.5 5.5 0 0 1-9.7 3.5" stroke="currentColor"
+                      stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M12.5 2.2v2.6h-2.6M3.5 13.8v-2.6h2.6" stroke="currentColor" stroke-width="1.1"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="card-photo-wrap card-photo-wrap--square">
+                  <img src="Assest/card-lorry.jpg" alt="Colorfully painted yellow Indian lorry" class="card-photo"
+                    loading="lazy" decoding="async" data-fallback-label="CARD-LORRY.JPG">
+                </div>
+                <div class="card-back-copy">
+                  <span class="card-back-meta">ITEM 06 / HEAVY VEHICLE LICENSE PENDING</span>
+                  <p class="card-quote">"Most people dream of sports cars. You want to drive a lorry. Honestly, I would still gladly sit in the passenger seat and hold on for dear life."</p>
+                  <span class="card-back-hint">Tap to turn back</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SECTION 2: THE TWO SIDES (INTERACTIVE TOGGLE SWITCH)
+         =============================================================== -->
+    <section id="two-sides" class="section two-sides" data-mode="spice" aria-labelledby="two-sides-heading">
+      <div class="container">
+        <div class="section-header section-header--centered reveal">
+          <p class="section-index">SECTION 02 / DUALITY</p>
+          <h2 id="two-sides-heading" class="section-title">The Two Sides</h2>
+
+          <!-- Refined pill toggle switch -->
+          <div class="side-toggle" role="tablist" aria-label="Switch between The Spice and The Soft">
+            <span class="side-toggle-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-spice" class="side-toggle-btn is-active" aria-selected="true"
+              aria-controls="panel-spice" data-side-btn="spice">
+              THE SPICE
+            </button>
+            <button type="button" role="tab" id="tab-soft" class="side-toggle-btn" aria-selected="false"
+              aria-controls="panel-soft" data-side-btn="soft">
+              THE SOFT
+            </button>
+          </div>
+        </div>
+
+        <div class="sides-stage reveal">
+          <!-- Panel A: The Spice -->
+          <div id="panel-spice" class="side-panel is-active" role="tabpanel" aria-labelledby="tab-spice">
+            <div class="side-grid">
+              <div class="side-media">
+                <div class="plate-frame side-frame">
+                  <div class="plate-image-wrap side-image-wrap side-image-wrap--spice">
+                    <img src="Assest/SIDE-SPICE.jpg" alt="The fiery, determined side of her"
+                      class="side-img side-img--spice" loading="lazy" decoding="async" data-fallback-label="SIDE-SPICE.JPG"
+                      data-fallback-title="The Spice" data-fallback-code="PLATE 02-A">
+                  </div>
+                </div>
+                <p class="side-fig-caption">PLATE 02-A / THE SPICE</p>
+              </div>
+              <div class="side-content">
+                <p class="side-kicker">PROFILE A / UNSHAKABLE</p>
+                <h3 class="side-heading">Built on grit, heat, and quiet ambition.</h3>
+                <blockquote class="side-quote">
+                  "Watching how hard you work inspires me more than you probably realize. Just do not forget to pause
+                  and breathe, because I need you around for a very long time."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel B: The Soft -->
+          <div id="panel-soft" class="side-panel" role="tabpanel" aria-labelledby="tab-soft" hidden>
+            <div class="side-grid side-grid--reversed">
+              <div class="side-media">
+                <div class="plate-frame side-frame">
+                  <div class="plate-image-wrap side-image-wrap side-image-wrap--soft">
+                    <img src="Assest/side-soft.jpg" alt="The soft, warm side of her" class="side-img side-img--soft"
+                      loading="lazy" decoding="async" data-fallback-label="SIDE-SOFT.JPG" data-fallback-title="The Soft"
+                      data-fallback-code="PLATE 02-B">
+                  </div>
+                </div>
+                <p class="side-fig-caption">PLATE 02-B / THE SOFT</p>
+              </div>
+              <div class="side-content">
+                <p class="side-kicker">PROFILE B / TENDER</p>
+                <h3 class="side-heading">Softness saved for the ones paying attention.</h3>
+                <blockquote class="side-quote">
+                  "Can handle raw chillies without blinking, yet melts over a soft toy. Make it make sense. Rose gold
+                  jhumkas look incredible on you, sure, but they are still fighting for second place next to your
+                  smile."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SECTION 3: THE SMOKE BREAK (MINIMALIST DARK INTERLUDE)
+         =============================================================== -->
+    <section id="smoke-break" class="section smoke-break" aria-labelledby="smoke-heading">
+      <div class="container smoke-container">
+        <div class="section-header section-header--centered reveal">
+          <p class="section-index section-index--dark">SECTION 03 / INTERLUDE</p>
+          <h2 id="smoke-heading" class="section-title section-title--dark">The Smoke Break</h2>
+        </div>
+
+        <div class="smoke-stage reveal">
+          <div class="smoke-frame" id="smoke-frame" role="button" tabindex="0" aria-pressed="false"
+            aria-label="Clear the atmospheric haze to reveal photo and note">
+            <img src="Assest/smoke-together.jpg" alt="Candid close-up moment together in smoke" class="smoke-img"
+              loading="lazy" decoding="async" data-fallback-label="SMOKE-TOGETHER.JPG">
+            <div class="smoke-haze" aria-hidden="true">
+              <span class="haze-layer haze-layer--1"></span>
+              <span class="haze-layer haze-layer--2"></span>
+              <span class="haze-layer haze-layer--3"></span>
+            </div>
+          </div>
+
+          <button type="button" id="clear-air-btn" class="smoke-btn" aria-pressed="false">
+            Clear the air
+          </button>
+
+          <div class="smoke-lines" id="smoke-lines" aria-live="polite">
+            <p class="smoke-line">
+              "I am not even a smoker, yet here I am breathing in smoke just to steal a few extra minutes with you.
+              Still waiting for the day you quit, though."
+            </p>
+            <p class="smoke-line smoke-line--second">
+              "You are the only person I will ever share a cigarette for, and the only habit I never want to quit."
+            </p>
+            <p class="smoke-line smoke-line--third">
+              "Oh, and the picture above? Consider that a hint about what I'm really craving."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SECTION 4: GALLERY & "STILL LEARNING YOU"
+         =============================================================== -->
+    <section id="gallery" class="section gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-index">SECTION 04 / CONTACT SHEET</p>
+          <h2 id="gallery-heading" class="section-title">Still Learning You</h2>
+          <p class="section-lead">
+            A few frames we already have, and a few deliberately left blank for everything still ahead.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Gallery 1 (EXIF 6 -> 3:4 Portrait) -->
+          <figure class="gallery-item gallery-item--1 reveal">
+            <button type="button" class="gallery-trigger" data-lightbox-src="Assest/gallery-1.jpg"
+              data-lightbox-caption="PLATE 01 / Under the night sky" aria-label="Open photo 1 in lightbox">
+              <div class="archival-frame archival-frame--portrait">
+                <img src="Assest/gallery-1.jpg" alt="The two of us together under the night sky" class="gallery-img"
+                  loading="lazy" decoding="async" data-fallback-label="GALLERY-1.JPG">
+              </div>
+            </button>
+            <figcaption class="plate-caption">
+              <span>PLATE 01</span>
+              <span>TAP TO ENLARGE</span>
+            </figcaption>
+          </figure>
+
+          <!-- Gallery 2 (4:3 Landscape) -->
+          <figure class="gallery-item gallery-item--2 reveal">
+            <button type="button" class="gallery-trigger" data-lightbox-src="Assest/gallery-2.jpg"
+              data-lightbox-caption="PLATE 02 / Together with jhumkas" aria-label="Open photo 2 in lightbox">
+              <div class="archival-frame archival-frame--landscape">
+                <img src="Assest/gallery-2.jpg" alt="Smiling together indoors" class="gallery-img gallery-img--top"
+                  loading="lazy" decoding="async" data-fallback-label="GALLERY-2.JPG">
+              </div>
+            </button>
+            <figcaption class="plate-caption">
+              <span>PLATE 02</span>
+              <span>TAP TO ENLARGE</span>
+            </figcaption>
+          </figure>
+
+          <!-- Quiet quote woven into the grid -->
+          <aside class="gallery-quote-block reveal">
+            <svg class="mini-rose-mark" width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 4 C8 4, 4 9, 6 15 C8 19, 12 20, 14 20 C18 20, 22 17, 22 12 C22 7, 18 4, 14 4 Z"
+                stroke="#C4932B" stroke-width="1.2" fill="#E3BE5B" fill-opacity="0.16" />
+              <path d="M9 11 C10 7, 16 7, 18 11 C19 14, 16 17, 13 17" stroke="#C4932B" stroke-width="1"
+                stroke-linecap="round" />
+              <path d="M12 11.5 C13.5 10, 16 11, 15 13.5 C14 15, 11.5 14, 12 11.5 Z" stroke="#C4932B"
+                stroke-width="0.9" />
+              <path d="M14 20 L14 26" stroke="#B87D6D" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+            <blockquote class="gallery-quote">
+              "Red roses are cliché. You are a yellow rose kind of rare: warm, bright, and impossible to ignore."
+            </blockquote>
+          </aside>
+
+          <!-- Gallery 3 (2.22:1 Panoramic Wide) -->
+          <figure class="gallery-item gallery-item--3 reveal">
+            <button type="button" class="gallery-trigger" data-lightbox-src="Assest/gallery-3.jpg"
+              data-lightbox-caption="PLATE 03 / Sei boka haashi taa" aria-label="Open photo 3 in lightbox">
+              <div class="archival-frame archival-frame--pano">
+                <img src="Assest/gallery-3.jpg" alt="Candid selfie together smiling" class="gallery-img"
+                  loading="lazy" decoding="async" data-fallback-label="GALLERY-3.JPG">
+              </div>
+            </button>
+            <figcaption class="plate-caption">
+              <span>PLATE 03</span>
+              <span>TAP TO ENLARGE</span>
+            </figcaption>
+          </figure>
+
+          <!-- Gallery 4 (EXIF 6 -> 3:4 Portrait, holding a yellow rose) -->
+          <figure class="gallery-item gallery-item--4 reveal">
+            <button type="button" class="gallery-trigger" data-lightbox-src="Assest/gallery-4.jpg"
+              data-lightbox-caption="PLATE 04 / A yellow rose kind of rare" aria-label="Open photo 4 in lightbox">
+              <div class="archival-frame archival-frame--portrait">
+                <img src="Assest/gallery-4.jpg" alt="Together at night while she holds a yellow rose"
+                  class="gallery-img" loading="lazy" decoding="async" data-fallback-label="GALLERY-4.JPG">
+              </div>
+            </button>
+            <figcaption class="plate-caption">
+              <span>PLATE 04</span>
+              <span>YELLOW ROSE, NIGHT SKY</span>
+            </figcaption>
+          </figure>
+
+          <!-- Three intentional empty dashed-border archival frames -->
+          <div class="reserved-group">
+            <figure class="reserved-frame reveal">
+              <div class="reserved-box">
+                <span class="reserved-code">FRAME 05</span>
+                <span class="reserved-cross" aria-hidden="true">+</span>
+                <span class="reserved-status">UNEXPOSED</span>
+              </div>
+              <figcaption class="reserved-caption">
+                RESERVED: Little things you have not told me yet.
+              </figcaption>
+            </figure>
+
+            <figure class="reserved-frame reveal">
+              <div class="reserved-box">
+                <span class="reserved-code">FRAME 06</span>
+                <span class="reserved-cross" aria-hidden="true">+</span>
+                <span class="reserved-status">UNEXPOSED</span>
+              </div>
+              <figcaption class="reserved-caption">
+                RESERVED: All the extra hours we still owe each other.
+              </figcaption>
+            </figure>
+
+            <figure class="reserved-frame reserved-frame--wide reveal">
+              <div class="reserved-box reserved-box--wide">
+                <span class="reserved-code">FRAME 07</span>
+                <span class="reserved-cross" aria-hidden="true">+</span>
+                <span class="reserved-status">UNEXPOSED</span>
+              </div>
+              <figcaption class="reserved-caption">
+                RESERVED: The day you finally drive a lorry (with me holding on in the passenger seat).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SECTION 5: THE UNSPOKEN VAULT (INTERACTIVE WAX-SEALED ENVELOPE)
+         =============================================================== -->
+    <section id="vault" class="section vault" aria-labelledby="vault-heading">
+      <div class="container vault-container">
+        <div class="section-header section-header--centered reveal">
+          <p class="section-index">SECTION 05 / CORRESPONDENCE</p>
+          <h2 id="vault-heading" class="section-title">The Unspoken Vault</h2>
+          <p class="vault-prompt" id="vault-prompt">Tap the seal to read</p>
+        </div>
+
+        <div class="vault-stage reveal">
+          <div class="envelope-wrap" id="envelope-wrap">
+            <!-- Cream CSS Envelope -->
+            <div class="envelope" id="envelope">
+              <div class="envelope-back" aria-hidden="true"></div>
+              <div class="envelope-letter-peek" aria-hidden="true">
+                <span class="peek-line"></span>
+                <span class="peek-line peek-line--short"></span>
+              </div>
+              <div class="envelope-side envelope-side--left" aria-hidden="true"></div>
+              <div class="envelope-side envelope-side--right" aria-hidden="true"></div>
+              <div class="envelope-front" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+
+              <!-- Rose-gold wax seal button with tiny line-art yellow rose -->
+              <button type="button" id="wax-seal-btn" class="wax-seal" aria-expanded="false"
+                aria-controls="vault-letter" aria-label="Break wax seal and open birthday letter">
+                <span class="wax-seal-ring" aria-hidden="true"></span>
+                <svg class="wax-rose" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path
+                    d="M14 5 C9 5, 5.5 9.2, 7.2 14.5 C8.8 18.5, 12 19.8, 14.2 19.8 C18 19.8, 21.5 16.8, 21.5 12 C21.5 7.5, 18 5, 14 5 Z"
+                    stroke="#F6F1E9" stroke-width="1.15" stroke-opacity="0.92" />
+                  <path d="M9.6 11.4 C10.6 7.8, 15.8 7.6, 17.6 10.9 C18.8 13.5, 16.2 16.8, 12.8 16.6" stroke="#E3BE5B"
+                    stroke-width="1.05" stroke-linecap="round" />
+                  <path d="M12.2 11.8 C13.5 10.4, 15.6 11.2, 14.8 13.2 C14.1 14.6, 11.8 13.8, 12.2 11.8 Z"
+                    stroke="#E3BE5B" stroke-width="0.95" />
+                  <path d="M14 19.8 L14 24.5" stroke="#F6F1E9" stroke-width="1" stroke-opacity="0.8"
+                    stroke-linecap="round" />
+                  <path d="M14 22.2 C16 21.2, 17.8 21.5, 18.6 20.4" stroke="#F6F1E9" stroke-width="0.9"
+                    stroke-opacity="0.8" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unfolding Stationery Letter -->
+          <div id="vault-letter" class="letter-collapse" aria-hidden="true">
+            <div class="letter-inner">
+              <article class="letter-sheet">
+                <div class="letter-body">
+                  <p class="letter-salutation">Happy Birthday,</p>
+                  <p>
+                    I know we do not get nearly enough hours together, and I hate that missing you sometimes comes out
+                    as frustration or silly fights. I am sorry for the storms. Just know that through the busy
+                    schedules, the quiet days, and the messy arguments, I am never walking away from you.
+                  </p>
+                  <p>
+                    I also know you do not always say everything out loud, and that is completely okay. There is no
+                    rush. I am right here, quietly cheering for how hard you work, and excited for the day you feel like
+                    sharing all the little things with me, one story at a time.
+                  </p>
+                  <p class="letter-closing">
+                    My favorite place is still right next to you.
+                  </p>
+                </div>
+                <div class="letter-footer-mark">
+                  <button type="button" id="refold-letter-btn" class="refold-btn">
+                    Fold back inside
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-rule" aria-hidden="true"></span>
+        <p class="footer-line">
+          <span>Made just for you.</span>
+          <svg class="footer-rose" width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 4 C8 4, 4 9, 6 15 C8 19, 12 20, 14 20 C18 20, 22 17, 22 12 C22 7, 18 4, 14 4 Z"
+              stroke="#C4932B" stroke-width="1.25" fill="#E3BE5B" fill-opacity="0.22" />
+            <path d="M9 11 C10 7, 16 7, 18 11 C19 14, 16 17, 13 17" stroke="#C4932B" stroke-width="1"
+              stroke-linecap="round" />
+            <path d="M12 11.5 C13.5 10, 16 11, 15 13.5 C14 15, 11.5 14, 12 11.5 Z" stroke="#C4932B"
+              stroke-width="0.9" />
+            <path d="M14 20 L14 26" stroke="#B87D6D" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Minimal dark lightbox for gallery -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photograph" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close lightbox">
+        CLOSE
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img">
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-arrow" id="lightbox-prev" aria-label="Previous photo">PREV</button>
+        <button type="button" class="lightbox-arrow" id="lightbox-next" aria-label="Next photo">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

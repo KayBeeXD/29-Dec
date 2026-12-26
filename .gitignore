@@ -1,0 +1,9 @@
+# Keep internal prompt notes off the public repository
+Assest/prompt.md
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
