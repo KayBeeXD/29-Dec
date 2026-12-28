@@ -1719,6 +1719,10 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
   transition: transform 0.85s var(--ease), filter 0.55s var(--ease);
 }
 
+.wish-img--top {
+  object-position: center 20%;
+}
+
 .wish-body {
   padding: 22px 22px 24px;
   display: flex;
