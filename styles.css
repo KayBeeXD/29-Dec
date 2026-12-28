@@ -1704,7 +1704,7 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
 
 .wish-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: var(--sand);
   border-bottom: 1px solid var(--hairline);
