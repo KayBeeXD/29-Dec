@@ -1745,6 +1745,45 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
   padding-top: 4px;
 }
 
+/* Featured 7th wish card: full-width horizontal editorial plate */
+@media (min-width: 620px) {
+  .wish-card--featured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 820px) {
+  .wish-card--featured {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: stretch;
+  }
+
+  .wish-media--featured {
+    aspect-ratio: auto;
+    min-height: 310px;
+    border-bottom: none;
+    border-right: 1px solid var(--hairline);
+  }
+
+  .wish-body--featured {
+    padding: 40px 44px;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .wish-title--featured {
+    font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+    line-height: 1.12;
+  }
+
+  .wish-caption--featured {
+    font-size: clamp(1.18rem, 1.7vw, 1.34rem);
+    margin-top: 2px;
+    padding-top: 0;
+  }
+}
+
 @media (hover: hover) {
   .wish-card:hover {
     border-color: var(--rose-gold);
