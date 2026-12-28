@@ -724,6 +724,10 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
   .flip-card--offset {
     margin-top: 0;
   }
+
+  .flip-card--featured {
+    grid-column: 1 / -1;
+  }
 }
 
 .flip-card {
@@ -917,6 +921,10 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
 
 .card-photo--rose {
   object-position: center 44%;
+}
+
+.card-photo--editorial {
+  filter: sepia(8%) contrast(96%);
 }
 
 .card-back-copy {
