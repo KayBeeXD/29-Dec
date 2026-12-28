@@ -2059,6 +2059,19 @@ body.is-revealed .hero-plate.hero-stagger { transition-delay: 0.26s; }
   padding-top: 8px;
 }
 
+.letter-signature {
+  font-style: italic;
+  line-height: 1.45;
+  padding-top: 12px;
+  color: var(--ink-muted);
+}
+
+.letter-name {
+  font-weight: 500;
+  font-size: 1.15em;
+  color: var(--rose-gold);
+}
+
 .letter-footer-mark {
   margin-top: 32px;
   padding-top: 18px;
